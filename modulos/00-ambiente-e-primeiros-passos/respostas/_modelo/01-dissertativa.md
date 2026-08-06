@@ -1,5 +1,9 @@
 # Respostas — Módulo 00 (Dissertativas)
 
+> 📦 **MODELO EM BRANCO — não escreva aqui.**
+> Escreva no arquivo `../01-dissertativa.md` (um nível acima desta pasta).
+> Este arquivo é a cópia limpa, guardada para o caso de você querer recomeçar do zero.
+
 **Aluno:** Eduardo Freyer
 **Data de entrega:** <!-- preencha: __/__/2026 -->
 

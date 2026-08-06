@@ -11,8 +11,17 @@ Você vai preencher **2 arquivos** que já estão prontos na pasta [`respostas/`
 
 | Arquivo | O que é |
 |---|---|
-| [`respostas/01-dissertativa.md`](respostas/01-dissertativa.md) | 5 perguntas para responder escrevendo |
-| [`respostas/02-codigo/perfil.js`](respostas/02-codigo/perfil.js) | 1 exercício de código |
+| `respostas/01-dissertativa.md` | 5 perguntas para responder escrevendo |
+| `respostas/02-codigo/perfil.js` | 1 exercício de código |
+
+> 🔒 **Estes dois arquivos ficam só na sua máquina** — o que você escrever neles nunca vai para o
+> GitHub. Pode escrever à vontade, inclusive respostas que você acha que estão erradas.
+>
+> ⚠️ **Não escreva na pasta `_modelo/`** — ela guarda a cópia limpa dos templates (essa sim é
+> publicada, para quem clonar o repositório conseguir fazer o curso). Se quiser recomeçar uma
+> resposta do zero, copie o arquivo de `_modelo/` por cima do seu.
+>
+> Detalhes em [`respostas/LEIA-ME.md`](respostas/LEIA-ME.md).
 
 Quando terminar os dois, me mande a mensagem:
 
@@ -42,7 +51,7 @@ quebrar, leia a mensagem de erro (você aprendeu a fazer isso na aula) e consert
 
 ## Parte 1 — Questões dissertativas
 
-📄 **Responda em:** [`respostas/01-dissertativa.md`](respostas/01-dissertativa.md)
+📄 **Responda em:** `respostas/01-dissertativa.md`
 
 ### Questão 1 — Cliente e servidor
 Explique, com suas palavras, o que acontece **desde o momento em que você digita um endereço no
@@ -115,7 +124,7 @@ Este código tem **3 problemas**. Para cada um, responda:
 
 ## Parte 2 — Exercício de código
 
-💻 **Escreva em:** [`respostas/02-codigo/perfil.js`](respostas/02-codigo/perfil.js)
+💻 **Escreva em:** `respostas/02-codigo/perfil.js`
 
 ### Contexto
 

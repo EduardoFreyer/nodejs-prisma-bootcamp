@@ -1,0 +1,68 @@
+#!/bin/sh
+#
+# Rede de segurança do bootcamp.
+#
+# Bloqueia o commit se algo que deveria ficar privado entrar no staging:
+#   1. Respostas escritas pelo aluno  (modulos/*/respostas/, exceto LEIA-ME e _modelo/)
+#   2. Avaliações, correções e notas
+#
+# A primeira linha de defesa é o .gitignore. Este hook existe para o caso de
+# alguém forçar um `git add -f` ou de as regras do ignore serem alteradas.
+#
+# Ativado com:  git config core.hooksPath .githooks
+#
+
+vermelho=''
+amarelo=''
+reset=''
+if [ -t 2 ]; then
+  vermelho='\033[1;31m'
+  amarelo='\033[1;33m'
+  reset='\033[0m'
+fi
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$staged" ] && exit 0
+
+# --- 1. Respostas do aluno -------------------------------------------------
+# Bloqueia tudo em modulos/*/respostas/ MENOS LEIA-ME.md e a pasta _modelo/
+respostas=$(printf '%s\n' "$staged" \
+  | grep -E '^modulos/[^/]+/respostas/' \
+  | grep -vE '^modulos/[^/]+/respostas/LEIA-ME\.md$' \
+  | grep -vE '^modulos/[^/]+/respostas/_modelo/')
+
+# --- 2. Avaliações e notas -------------------------------------------------
+avaliacoes=$(printf '%s\n' "$staged" \
+  | grep -iE '(^|/)_avaliacoes/|-correcao\.md$|-avaliacao\.md$|(^|/)PROGRESSO\.md$|(^|/)NOTAS\.md$')
+
+if [ -z "$respostas" ] && [ -z "$avaliacoes" ]; then
+  exit 0
+fi
+
+printf "\n${vermelho}✋ COMMIT BLOQUEADO${reset}\n\n"
+
+if [ -n "$respostas" ]; then
+  printf "${amarelo}Arquivos de RESPOSTA do aluno no staging:${reset}\n"
+  printf '%s\n' "$respostas" | sed 's/^/   • /'
+  printf "\n   Estes arquivos devem ficar SÓ na máquina local.\n"
+  printf "   O repositório guarda apenas os modelos em branco (respostas/_modelo/).\n\n"
+fi
+
+if [ -n "$avaliacoes" ]; then
+  printf "${amarelo}Arquivos de AVALIAÇÃO/NOTA no staging:${reset}\n"
+  printf '%s\n' "$avaliacoes" | sed 's/^/   • /'
+  printf "\n   Nenhuma informação de desempenho pode ir para o repositório público.\n\n"
+fi
+
+printf "Para tirar do staging e seguir com o commit:\n"
+printf "   ${amarelo}git reset HEAD <arquivo>${reset}\n\n"
+printf "Se você realmente quer publicar isso (decisão consciente), use:\n"
+printf "   ${amarelo}PERMITIR_PUBLICAR=1 git commit ...${reset}\n\n"
+
+# Escotilha de emergência: só funciona se a variável for setada de propósito.
+if [ "$PERMITIR_PUBLICAR" = "1" ]; then
+  printf "${amarelo}⚠️  PERMITIR_PUBLICAR=1 detectado — commit liberado.${reset}\n\n"
+  exit 0
+fi
+
+exit 1

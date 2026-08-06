@@ -74,8 +74,15 @@ modulos/00-ambiente-e-primeiros-passos/
 ├── ATIVIDADE.md     📝 O que você precisa entregar.
 ├── RECURSOS.md      🔗 Artigos e vídeos (todos os links testados).
 ├── exemplos/        💻 Código que você RODA para ver acontecer.
-└── respostas/       ✍️  Onde VOCÊ escreve. Já vem com template.
+└── respostas/       ✍️  Onde VOCÊ escreve.
+    ├── LEIA-ME.md   📄 Como funciona a privacidade das respostas.
+    └── _modelo/     📦 Os templates em branco (é o que fica no GitHub).
 ```
+
+> 🔒 **Sobre as suas respostas:** os arquivos onde você escreve ficam **só na sua máquina**.
+> O repositório publica a estrutura e os modelos em branco de `_modelo/`, para quem clonar
+> conseguir fazer o curso — mas o que você escreveu não vai junto.
+> Detalhes em [`respostas/LEIA-ME.md`](modulos/00-ambiente-e-primeiros-passos/respostas/LEIA-ME.md).
 
 Toda aula segue a mesma estrutura:
 
@@ -116,8 +123,8 @@ main                      ← tudo acumulado
 └── ...
 ```
 
-> As correções e notas **não ficam neste repositório**. Elas são salvas apenas na sua máquina,
-> numa pasta fora do repo. Aqui fica só o conteúdo e o seu trabalho.
+> As correções, as notas **e as suas respostas** não ficam neste repositório. Tudo isso é salvo
+> apenas na sua máquina. Aqui fica só o conteúdo do curso e os modelos em branco.
 
 ---
 

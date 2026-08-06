@@ -2,6 +2,10 @@
  * ATIVIDADE — Módulo 00
  * Cartão de perfil de usuário
  *
+ * 📦  MODELO EM BRANCO — não escreva aqui.
+ *     Escreva em ../../02-codigo/perfil.js (fora da pasta _modelo).
+ *     Este arquivo é a cópia limpa, para o caso de recomeçar do zero.
+ *
  * Aluno: Eduardo Freyer
  *
  * Como rodar:

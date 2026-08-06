@@ -15,6 +15,21 @@ NOTAS.md
 **/notas/
 
 # ---------------------------------------------------------------------------
+# PROTEÇÃO DAS SUAS RESPOSTAS — o que VOCÊ escrever nunca vai para o GitHub.
+#
+# Tudo que estiver dentro de respostas/ é ignorado, EXCETO:
+#   - respostas/LEIA-ME.md   (a explicação)
+#   - respostas/_modelo/     (os templates em branco que eu escrevi)
+#
+# Ou seja: o repositório mantém a pasta e os modelos, mas os arquivos onde
+# você de fato escreve ficam só na sua máquina.
+# ---------------------------------------------------------------------------
+modulos/*/respostas/**
+!modulos/*/respostas/LEIA-ME.md
+!modulos/*/respostas/_modelo/
+!modulos/*/respostas/_modelo/**
+
+# ---------------------------------------------------------------------------
 # Node.js
 # ---------------------------------------------------------------------------
 node_modules/
