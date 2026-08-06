@@ -1,0 +1,60 @@
+# ---------------------------------------------------------------------------
+# PROTEÇÃO DAS AVALIAÇÕES — não remova estas linhas.
+#
+# As correções e notas ficam em ../\_avaliacoes/, que está FORA deste
+# repositório (é pasta irmã, não filha). O git não consegue alcançá-la nem com
+# `git add -A`. As regras abaixo são uma segunda camada de segurança, caso a
+# pasta um dia seja movida para dentro do repo por engano.
+# ---------------------------------------------------------------------------
+_avaliacoes/
+**/_avaliacoes/
+*-correcao.md
+*-avaliacao.md
+PROGRESSO.md
+NOTAS.md
+**/notas/
+
+# ---------------------------------------------------------------------------
+# Node.js
+# ---------------------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# ---------------------------------------------------------------------------
+# Variáveis de ambiente — NUNCA comite segredos (senha de banco, chave de JWT).
+# Você vai aprender o porquê no Módulo 03.
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# ---------------------------------------------------------------------------
+# Build e artefatos
+# ---------------------------------------------------------------------------
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# ---------------------------------------------------------------------------
+# Prisma (a partir do Módulo 09) — client gerado e banco SQLite local
+# ---------------------------------------------------------------------------
+**/generated/prisma/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# ---------------------------------------------------------------------------
+# Editor / SO
+# ---------------------------------------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
