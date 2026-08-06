@@ -13,8 +13,8 @@ exercícios para entregar e uma correção detalhada. Não é uma coleção de t
 
 | # | Módulo | Status |
 |---|--------|--------|
-| 00 | [Ambiente e primeiros passos](modulos/00-ambiente-e-primeiros-passos/) | 🟡 Em andamento |
-| 01 | JavaScript moderno | ⬜ |
+| 00 | [Ambiente e primeiros passos](modulos/00-ambiente-e-primeiros-passos/) | ✅ Concluído |
+| 01 | JavaScript moderno | 🟡 Em andamento |
 | 02 | Assincronismo e event loop | ⬜ |
 | 03 | O runtime Node.js | ⬜ |
 | 04 | HTTP na unha (sem framework) | ⬜ |
