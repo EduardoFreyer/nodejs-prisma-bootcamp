@@ -12,6 +12,7 @@
 |---|---|
 | `respostas/01-dissertativa.md` | 5 questões — a maioria pede **previsão de saída** e **explicação** |
 | `respostas/02-codigo/relatorio.js` | Exercício de código: transformar dados do banco em resposta de API |
+| `respostas/02-codigo/bug-carrinho.js` | Depuração da Questão 5: **conserte** o código com 4 bugs |
 
 > 🔒 Os dois ficam **só na sua máquina**. Não escreva em `_modelo/`.
 
@@ -138,8 +139,23 @@ o prejuízo concreto que ela causaria.
 
 ### Questão 5 — Depuração de bug silencioso
 
-O código abaixo é de uma API de e-commerce. Ele **roda sem lançar exceção** e devolve status 200 —
-mas tem **4 bugs**.
+📂 **O código está pronto em:** `respostas/02-codigo/bug-carrinho.js`
+
+Não precisa copiar nada. Rode direto:
+
+```bash
+cd modulos/01-javascript-moderno/respostas/02-codigo
+node bug-carrinho.js
+```
+
+O arquivo tem duas partes: a **Parte 1** mostra os sintomas (não altere, é a evidência) e a
+**Parte 2** é onde você escreve as versões corrigidas, com verificação automática — igual ao
+`relatorio.js`.
+
+**Esta questão tem duas entregas:** consertar o código *e* explicar os bugs por escrito.
+
+O código é este — uma API de e-commerce que **roda sem lançar exceção** e devolve status 200, mas
+tem **4 bugs**:
 
 ```js
 const carrinho = [
@@ -288,6 +304,7 @@ técnico de vaga.
 - [ ] Rodei os 5 exemplos da pasta `exemplos/`
 - [ ] Escrevi minhas previsões **antes** de rodar (Q1b, Q3a, Q4b)
 - [ ] Quando errei uma previsão, expliquei por que meu raciocínio estava errado
+- [ ] `node bug-carrinho.js` — todas as verificações da Parte 2 estão ✅
 - [ ] `node relatorio.js` roda sem erros
 - [ ] As saídas batem com as esperadas
 - [ ] Nenhuma função altera o array original — testei isso

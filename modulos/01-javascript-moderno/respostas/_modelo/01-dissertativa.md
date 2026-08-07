@@ -180,7 +180,46 @@ console.log(config.tentativas ?? 3);         // linha 7
 
 ## Questão 5 — Depuração de bug silencioso
 
-> Cole o código num arquivo e **rode** antes de responder.
+**Código com problema** (é o que está em `respostas/02-codigo/bug-carrinho.js`):
+
+```js
+const carrinho = [
+  { produto: "Mouse",    preco: 80,   quantidade: 2 },
+  { produto: "Notebook", preco: 3500, quantidade: 1 },
+  { produto: "Teclado",  preco: 250,  quantidade: 1 },
+];
+
+function calcularTotal(itens) {
+  return itens.reduce((soma, item) => soma + item.preco * item.quantidade);
+}
+
+function aplicarCupom(itens, percentual) {
+  const desconto = percentual || 5;
+  itens.forEach((item) => {
+    item.preco = item.preco * (1 - desconto / 100);
+  });
+  return itens;
+}
+
+function listarMaisCaros(itens) {
+  return itens.sort((a, b) => b.preco - a.preco).slice(0, 2);
+}
+
+console.log("Total:", calcularTotal(carrinho));
+
+// O cliente NÃO tem cupom — o sistema passa 0
+aplicarCupom(carrinho, 0);
+console.log("Preços após o cupom:", carrinho.map((i) => i.preco));
+
+console.log("Mais caros:", listarMaisCaros(carrinho).map((i) => i.produto));
+console.log("Ordem do carrinho:", carrinho.map((i) => i.produto));
+```
+
+> 💡 **Rode `node bug-carrinho.js`** antes de responder. O arquivo já está pronto: a Parte 1 mostra
+> os sintomas e a Parte 2 é onde você escreve as correções, com verificação automática.
+>
+> ⚠️ Nenhum dos 4 bugs lança exceção. Comece pela primeira linha da saída e pergunte
+> *"por que isso não deu erro?"*.
 
 ### Bug 1
 
